@@ -41,7 +41,7 @@ Ensure the following are available and configured:
 ### Example
 
 ```bash
-./generate_rc.sh disw-qa-pune
+./generate_rc.sh customer-namespace
 ```
 
 ---
