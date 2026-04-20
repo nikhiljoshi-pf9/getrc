@@ -3,7 +3,8 @@
 This script automatically generates an OpenStack RC file for a given namespace by:
 
 * Fetching the `OS_PASSWORD` dynamically from the cluster
-* Constructing the `OS_AUTH_URL` using the namespace
+* Constructing the `OS_AUTH_URL`
+* Constructing the `OS_REGION_NAME`
 * Creating a ready-to-use RC file
 
 ---
@@ -35,38 +36,20 @@ Ensure the following are available and configured:
 ## ⚙️ Usage
 
 ```bash
-./generate_rc.sh <namespace>
+./getrc.sh
 ```
+You will be prompted to enter:
 
-### Example
+- **Infra Region** (e.g. `abc-xyz`)
+- **Workload Region** (e.g. `pqr`)
+
+## Sample Output
 
 ```bash
-./generate_rc.sh customer-namespace
-```
-
----
-
-## 📂 Output
-
-The script generates an RC file named:
-
-```bash
-<namespace>.rc
-```
-
-Example:
-
-```bash
-disw-qa-pune.rc
-```
-
----
-
-## 🧪 Sample Output
-
-```bash
+./getrc.sh
+Enter Infra Region: disw-qa
+Enter Workload Region: pune
+Fetching OS_REGION_NAME for namespace: disw-qa-pune ...
 Fetching OS_PASSWORD for namespace: disw-qa-pune ...
-Password fetched successfully.
 RC file created: disw-qa-pune.rc
 ```
-
